@@ -10,6 +10,12 @@ Simply select any `.md` file in **Windows File Explorer** or on the **Desktop** 
 
 ---
 
+## v1.0.110 dependency security fixes
+
+- Update rustls to 0.23.46, rustls-webpki to 0.103.16, and webpki-roots to 1.0.11 to address the six RustSec advisories reported by the scheduled audit (RUSTSEC-2026-0346–0349, RUSTSEC-2026-0381–0382).
+- Replace the yanked clipboard-win 5.4.1 with 5.4.3. Vulnerability and yanked-package checks remain enabled, with no new advisory exceptions.
+- Use Node.js 24 checkout actions and Ubuntu 24.04 for security audits. Release remains gated on dependency audits and Windows CI validation.
+
 ## v1.0.109 font baseline and inline layout fixes
 
 - Align font baselines using actual ascent, descent and line-gap metrics so Chinese, Latin, digits and fallback Emoji share a baseline. Preserve each font's glyph size, advances and monospace spacing.

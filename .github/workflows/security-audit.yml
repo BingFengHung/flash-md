@@ -17,17 +17,17 @@ jobs:
   # ── cargo-deny：授權條款、漏洞、yanked 版本、來源管控 ──────────────────────
   cargo-deny:
     name: cargo-deny
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: EmbarkStudios/cargo-deny-action@v2
 
   # ── cargo-audit：RustSec 漏洞資料庫比對 ────────────────────────────────────
   cargo-audit:
     name: cargo-audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Install cargo-audit
         run: cargo install cargo-audit --locked
       - name: Run audit
