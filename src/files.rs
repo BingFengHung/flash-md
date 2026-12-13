@@ -51,10 +51,9 @@ pub fn load_document(path: &Path) -> Result<LoadedDocument, String> {
     } else {
         fs::metadata(path)
             .and_then(|m| m.modified())
-            .map(|time| {
-                let datetime: chrono::DateTime<chrono::Local> = time.into();
-                datetime.format("%Y-%m-%d %H:%M").to_string()
-            })
+            .ok()
+            .and_then(|time| jiff::Zoned::try_from(time).ok())
+            .map(|datetime| datetime.strftime("%Y-%m-%d %H:%M").to_string())
             .unwrap_or_default()
     };
     let image_pixels =
@@ -241,6 +240,32 @@ mod tests {
                 Some(encoded.get_ref().as_slice())
             );
         }
+    }
+
+    #[test]
+    fn preview_displays_file_modified_time_in_the_system_time_zone() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("timestamp.md");
+        let mut file = fs::File::create(&path).unwrap();
+        std::io::Write::write_all(&mut file, b"# preview").unwrap();
+        let modified = std::time::UNIX_EPOCH + std::time::Duration::from_secs(1_735_689_600);
+        file.set_modified(modified).unwrap();
+        drop(file);
+
+        let loaded = load_document(&path).unwrap();
+        let local = "2025-01-01T00:00:00Z"
+            .parse::<jiff::Timestamp>()
+            .unwrap()
+            .to_zoned(jiff::tz::TimeZone::system());
+        let expected = format!(
+            "{:04}-{:02}-{:02} {:02}:{:02}",
+            local.year(),
+            local.month(),
+            local.day(),
+            local.hour(),
+            local.minute(),
+        );
+        assert_eq!(loaded.modified, expected);
     }
 
     #[test]

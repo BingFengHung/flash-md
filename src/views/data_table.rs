@@ -101,7 +101,8 @@ mod tests {
                     if let Some(old) = previous.take() {
                         assert!(!Arc::ptr_eq(&old, &table));
                     }
-                    for column in 0..data.total_cols {
+                    assert_eq!(table.widths.len(), data.total_cols);
+                    for (column, actual_width) in table.widths.iter().enumerate() {
                         let width = (0..=data.rows.len())
                             .map(|row| {
                                 ui.fonts(|fonts| {
@@ -116,7 +117,7 @@ mod tests {
                             })
                             .fold(0.0, f32::max);
                         let expected = (width + 20.0 * scale).clamp(96.0 * scale, 320.0 * scale);
-                        assert!((table.widths[column] - expected).abs() < 0.01);
+                        assert!((actual_width - expected).abs() < 0.01);
                     }
                     for row in 0..=data.rows.len() {
                         let height = (0..data.total_cols)
