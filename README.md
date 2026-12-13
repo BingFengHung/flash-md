@@ -10,6 +10,12 @@ Simply select any `.md` file in **Windows File Explorer** or on the **Desktop** 
 
 ---
 
+## v1.0.111 dependency security and maintenance fixes
+
+- Update `url` to 2.5.9 and `serde_json` to 1.0.157 to address RUSTSEC-2026-0592, 0649, 0650, and 0659. JSON formatting retains key order, large-integer precision, and the UTF-8 BOM.
+- Replace yanked Serde and font parser versions, and update `pin-project-lite`. Use Jiff instead of unmaintained Chrono while preserving the local-time display.
+- Releases remain gated on dependency audits and Windows x64 and ARM64 builds; x64 also runs native smoke and mixed-script font baseline tests.
+
 ## v1.0.110 dependency security fixes
 
 - Update rustls to 0.23.46, rustls-webpki to 0.103.16, and webpki-roots to 1.0.11 to address the six RustSec advisories reported by the scheduled audit (RUSTSEC-2026-0346–0349, RUSTSEC-2026-0381–0382).
